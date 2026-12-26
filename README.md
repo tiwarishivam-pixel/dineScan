@@ -24,6 +24,7 @@ Open a table menu at [http://localhost:3000/t/TABLE_ID](http://localhost:3000/t/
 - After checkout, DineScan opens `/track/[orderId]`.
 - The tracking page shows live kitchen status and does not let guests change it.
 - `/kitchen` is the staff dashboard. It requires a signed-in kitchen user to update order status.
+- `/admin` is the staff admin area for overview, menu, tables, and order history. It uses the same Supabase Auth sign-in.
 
 ## Supabase
 
