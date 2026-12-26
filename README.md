@@ -23,6 +23,7 @@ Open a table menu at [http://localhost:3000/t/TABLE_ID](http://localhost:3000/t/
 - Guests add dishes, edit quantities and notes, then place an order.
 - After checkout, DineScan opens `/track/[orderId]`.
 - The tracking page shows live kitchen status and does not let guests change it.
+- `/kitchen` is the staff dashboard. It requires a signed-in kitchen user to update order status.
 
 ## Supabase
 
