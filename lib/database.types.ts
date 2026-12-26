@@ -132,6 +132,7 @@ export type Database = {
       orders: {
         Row: {
           created_at: string | null;
+          estimated_minutes: number | null;
           id: string;
           notes: string | null;
           order_number: string;
@@ -142,6 +143,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           created_at?: string | null;
+          estimated_minutes?: number | null;
           id?: string;
           notes?: string | null;
           order_number: string;
@@ -151,6 +153,7 @@ export type Database = {
         };
         Update: {
           created_at?: string | null;
+          estimated_minutes?: number | null;
           id?: string;
           notes?: string | null;
           order_number?: string;

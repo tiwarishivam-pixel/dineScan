@@ -26,6 +26,12 @@ Open a table menu at [http://localhost:3000/t/TABLE_ID](http://localhost:3000/t/
 - `/kitchen` is the staff dashboard. It requires a signed-in kitchen user to update order status.
 - `/admin` is the staff admin area for overview, menu, tables, and order history. It uses the same Supabase Auth sign-in.
 
+## Order agent
+
+The Python service in `services/order-agent` estimates preparation time after an order is placed. Run it with the steps in `services/order-agent/README.md`, then set `NEXT_PUBLIC_ORDER_AGENT_URL` if it is not on `http://127.0.0.1:8000`.
+
+`lib/langgraph.ts` calls `POST /process-order` and, when the call succeeds, stores `estimated_minutes` on the order. Checkout still completes if the agent is offline.
+
 ## Supabase
 
 - Typed client helpers live in `lib/supabase.ts`.

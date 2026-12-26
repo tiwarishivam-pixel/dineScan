@@ -1,4 +1,5 @@
 import type { CartItem } from "@/lib/cart";
+import { processOrderWithAgent } from "@/lib/langgraph";
 import { createBrowserSupabaseClient } from "@/lib/supabase";
 
 const ORDER_NUMBER_ATTEMPTS = 8;
@@ -54,6 +55,21 @@ export async function placeOrder(options: {
 
     if (itemsError) {
       throw new Error(itemsError.message);
+    }
+
+    try {
+      await processOrderWithAgent({
+        order_id: orderId,
+        order_number: orderNumber,
+        items: options.items.map((item) => ({
+          name: item.name,
+          quantity: item.quantity,
+          notes: item.notes.trim() ? item.notes : null,
+        })),
+        notes: null,
+      });
+    } catch {
+      // The order is already saved. An unavailable agent should not block checkout.
     }
 
     return { orderId, orderNumber };
